@@ -38,11 +38,15 @@ def _read_json(path: Path) -> Any:
 def _scan_local(dirs: list[Path], dev_type: str) -> list[dict]:
     """Code files a user (or this integration) placed on disk."""
     entries = []
-    for base in dirs:
+    seen: set[str] = set()
+    for base in dirs:  # earlier dirs win on equal file names
         folder = base / dev_type
         if not folder.is_dir():
             continue
         for path in sorted(folder.glob("*.json")):
+            if path.stem in seen:
+                continue
+            seen.add(path.stem)
             try:
                 data = _read_json(path)
             except (OSError, ValueError) as err:
@@ -69,7 +73,7 @@ async def async_get_catalog(hass: HomeAssistant, dev_type: str) -> list[dict]:
         store["index"] = await hass.async_add_executor_job(_read_json, _INDEX_FILE)
     index = store["index"]
     local = await hass.async_add_executor_job(
-        _scan_local, [_BUNDLED_DIR, _user_dir(hass) / "local"], dev_type
+        _scan_local, [_user_dir(hass) / "local", _BUNDLED_DIR], dev_type
     )
     smartir = [
         {"ref": f"smartir:{e['id']}", "manufacturer": e["manufacturer"], "models": e["models"], "local": False}
@@ -99,15 +103,16 @@ def brand_of(catalog: list[dict], ref: str) -> str | None:
 
 
 async def async_load_code_file(hass: HomeAssistant, ref: str, dev_type: str) -> dict:
-    """Load (download + cache if needed) and validate one code file."""
-    store = hass.data.setdefault(DOMAIN, {}).setdefault("files", {})
-    if ref in store:
-        return store[ref]
+    """Load (download + cache on disk if needed) and validate one code file.
 
+    Read from disk every time (files are small), so an edited local file takes
+    effect on "Reload" of the device - no Home Assistant restart.
+    """
     source, _, ident = ref.partition(":")
     if source == "local":
         sub_type, _, stem = ident.partition("/")
-        candidates = [_BUNDLED_DIR / sub_type / f"{stem}.json", _user_dir(hass) / "local" / sub_type / f"{stem}.json"]
+        # A user file with the same name overrides the bundled one.
+        candidates = [_user_dir(hass) / "local" / sub_type / f"{stem}.json", _BUNDLED_DIR / sub_type / f"{stem}.json"]
         path = next((p for p in candidates if p.is_file()), None)
         if path is None:
             raise CodeLoadError(f"Local code file '{ident}' not found")
@@ -119,7 +124,6 @@ async def async_load_code_file(hass: HomeAssistant, ref: str, dev_type: str) -> 
 
     if not isinstance(data, dict) or "commands" not in data or not C.file_supported(data):
         raise CodeLoadError(f"Code file '{ref}' is not supported")
-    store[ref] = data
     return data
 
 

@@ -159,6 +159,24 @@ async def test_bundled_optoma_projector(hass: HomeAssistant, ir_calls) -> None:
     assert ent_reg.async_get_entity_id("button", DOMAIN, f"{entry.entry_id}_btn_keystone")
 
 
+async def test_edited_code_file_applies_on_reload(hass: HomeAssistant, ir_calls) -> None:
+    """Edit a local code file -> 'Reload' the device -> new code is sent. No HA restart."""
+    local = Path(hass.config.path("rss_ir_codes", "local", "media_player"))
+    local.mkdir(parents=True, exist_ok=True)
+    path = local / "test_amp.json"
+    path.write_text(json.dumps({**TV_CODES, "manufacturer": "AmpBrand"}), encoding="utf-8")
+    entry = await _add(hass, "amplifier", "מגבר", None, "AmpBrand", "local:media_player/test_amp")
+    player = er.async_get(hass).async_get_entity_id("media_player", DOMAIN, f"{entry.entry_id}_media_player")
+
+    edited = {**TV_CODES, "manufacturer": "AmpBrand", "commands": {**TV_CODES["commands"], "on": [9000, -4500, 999]}}
+    path.write_text(json.dumps(edited), encoding="utf-8")
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    await hass.services.async_call("media_player", "turn_on", {"entity_id": player}, blocking=True)
+    assert ir_calls[-1] == [9000, -4500, 999]
+    path.unlink()
+
+
 async def test_smartir_model_downloaded_and_cached(hass: HomeAssistant, ir_calls, aioclient_mock) -> None:
     import base64
 
