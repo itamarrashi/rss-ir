@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "הוספת מכשיר אינפרא-אדום",
+        "description": "איזה סוג מכשיר, ואיזה רכיב IR (היחידה בחדר) ישדר אליו?",
+        "data": { "kind": "סוג מכשיר", "bridge": "רכיב IR משדר" }
+      },
+      "details": {
+        "title": "מכשיר וחדר",
+        "data": { "name": "שם", "area_id": "חדר", "brand": "יצרן" }
+      },
+      "model": {
+        "title": "דגם",
+        "description": "בחר את הדגם/השלט. אפשר להחליף אחר כך דרך \"הגדרות\" עד שהמכשיר מגיב.",
+        "data": {
+          "code": "דגם (סט קודים)",
+          "temperature_sensor": "חיישן טמפרטורה בחדר",
+          "humidity_sensor": "חיישן לחות בחדר"
+        }
+      }
+    },
+    "error": { "code_load_failed": "לא ניתן להוריד או לקרוא את סט הקודים. בדוק חיבור לאינטרנט או בחר דגם אחר." },
+    "abort": { "no_bridges": "לא נמצא רכיב IR. צריך קודם להוסיף ל-Home Assistant מכשיר ESPHome עם הפעולה send_raw_ir_command." }
+  },
+  "options": {
+    "step": {
+      "init": { "title": "שינוי מכשיר אינפרא-אדום", "data": { "bridge": "רכיב IR משדר" } },
+      "details": { "title": "חדר ויצרן", "data": { "area_id": "חדר", "brand": "יצרן" } },
+      "model": {
+        "title": "דגם",
+        "data": {
+          "code": "דגם (סט קודים)",
+          "temperature_sensor": "חיישן טמפרטורה בחדר",
+          "humidity_sensor": "חיישן לחות בחדר"
+        }
+      }
+    },
+    "error": { "code_load_failed": "לא ניתן להוריד או לקרוא את סט הקודים. בדוק חיבור לאינטרנט או בחר דגם אחר." }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "ac": "מזגן",
+        "tv": "טלוויזיה",
+        "projector": "מקרן",
+        "amplifier": "מגבר / רסיבר",
+        "media_other": "מכשיר מדיה אחר"
+      }
+    }
+  }
+}

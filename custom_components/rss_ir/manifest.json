@@ -1,0 +1,13 @@
+{
+  "domain": "rss_ir",
+  "name": "RSS IR",
+  "after_dependencies": ["esphome"],
+  "codeowners": ["@itamarrashi"],
+  "config_flow": true,
+  "documentation": "https://github.com/itamarrashi/rss-ir",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/itamarrashi/rss-ir/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}

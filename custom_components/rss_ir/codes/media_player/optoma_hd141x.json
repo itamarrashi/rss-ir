@@ -1,0 +1,37 @@
+{
+  "manufacturer": "Optoma",
+  "supportedModels": ["HD141X", "HD142X"],
+  "supportedController": "ESPHome",
+  "commandsEncoding": "NEC",
+  "_source": "Optoma HD142X manual, 'IR Remote Codes' (customer code 32 CD). Power on/off verified against a capture from an HD141X remote (community.home-assistant.io/t/394268).",
+  "commands": {
+    "on": "32CD02",
+    "off": ["32CD2E", "32CD2E"],
+    "volumeUp": "32CD09",
+    "volumeDown": "32CD0C",
+    "mute": "32CD52",
+    "menu": "32CD0E",
+    "up": "32CD11",
+    "down": "32CD14",
+    "left": "32CD10",
+    "right": "32CD12",
+    "enter": "32CD0F",
+    "source": "32CD18",
+    "resync": "32CD04",
+    "brightness": "32CD41",
+    "contrast": "32CD42",
+    "displayMode": "32CD05",
+    "keystone": "32CD07",
+    "aspectRatio": "32CD64",
+    "3d": "32CD89",
+    "dynamicBlack": "32CD44",
+    "sleepTimer": "32CD63",
+    "user1": "32CD36",
+    "user2": "32CD65",
+    "user3": "32CD66",
+    "sources": {
+      "HDMI 1": "32CD16",
+      "HDMI 2": "32CD30"
+    }
+  }
+}

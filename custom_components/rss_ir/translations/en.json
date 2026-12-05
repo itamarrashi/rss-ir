@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add IR device",
+        "description": "Which kind of device, and which IR bridge (room unit) should send to it?",
+        "data": { "kind": "Device type", "bridge": "IR bridge" }
+      },
+      "details": {
+        "title": "Device and room",
+        "data": { "name": "Name", "area_id": "Room", "brand": "Brand" }
+      },
+      "model": {
+        "title": "Model",
+        "description": "Pick the model/remote. You can change it later with Configure, until the device responds.",
+        "data": {
+          "code": "Model (code set)",
+          "temperature_sensor": "Room temperature sensor",
+          "humidity_sensor": "Room humidity sensor"
+        }
+      }
+    },
+    "error": { "code_load_failed": "Could not download or read this code set. Check the internet connection, or pick another model." },
+    "abort": { "no_bridges": "No IR bridge found. An ESPHome device with the send_raw_ir_command action must be added to Home Assistant first." }
+  },
+  "options": {
+    "step": {
+      "init": { "title": "Change IR device", "data": { "bridge": "IR bridge" } },
+      "details": { "title": "Room and brand", "data": { "area_id": "Room", "brand": "Brand" } },
+      "model": {
+        "title": "Model",
+        "data": {
+          "code": "Model (code set)",
+          "temperature_sensor": "Room temperature sensor",
+          "humidity_sensor": "Room humidity sensor"
+        }
+      }
+    },
+    "error": { "code_load_failed": "Could not download or read this code set. Check the internet connection, or pick another model." }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "ac": "Air conditioner",
+        "tv": "TV",
+        "projector": "Projector",
+        "amplifier": "Amplifier / receiver",
+        "media_other": "Other media device"
+      }
+    }
+  }
+}
