@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Onkyo",
+  "supportedModels": ["TX-SR607 (RC-738M)"],
+  "supportedController": "ESPHome",
+  "commandsEncoding": "NEC",
+  "_source": "Onkyo NEC1 device 210 (D2), remote ID 1: subdevice 109 (6D) / 108 (6C). IRDB codes/Onkyo/Receiver (github.com/probonopd/irdb); input mapping and discrete power-on (D26D 04) from the Onkyo discrete code list quoted on hifi-remote.com (t=14485).",
+  "commands": {
+    "on": "D26D04",
+    "off": "D26C47",
+    "volumeUp": "D26D02",
+    "volumeDown": "D26D03",
+    "mute": "D26D05",
+    "setup": "D26C53",
+    "return": "D26C54",
+    "up": "D26D82",
+    "down": "D26D83",
+    "left": "D26D84",
+    "right": "D26D85",
+    "enter": "D26D97",
+    "dimmer": "D26D95",
+    "sleep": "D26D5D",
+    "inputNext": "D26C1E",
+    "inputPrev": "D26C1F",
+    "sources": {
+      "BD/DVD": "D26C8C",
+      "VCR/DVR": "D26D0F",
+      "CBL/SAT": "D26D0E",
+      "GAME": "D26D0D",
+      "PC": "D26D9C",
+      "AUX": "D26D9F",
+      "TUNER": "D26D0B",
+      "TV/CD": "D26D09"
+    }
+  }
+}

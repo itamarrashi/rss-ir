@@ -90,6 +90,31 @@ def test_nec_formats():
             C.decode_nec(bad)
 
 
+def test_every_bundled_code_file_decodes():
+    """Each command of each bundled file must turn into valid timings."""
+    import json
+    from pathlib import Path
+
+    root = Path(C.__file__).parent / "codes"
+    files = sorted(root.rglob("*.json"))
+    assert any(f.stem == "onkyo_tx_sr607" for f in files)
+    for path in files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert C.file_supported(data), path.name
+        if path.parent.name != "media_player":
+            continue
+        for name, code in C.flat_commands(data).items():
+            for press in C.expand_sequence(code):
+                raw = C.decode_command(press, data)
+                assert raw[0] > 0 and all((v > 0) == (n % 2 == 0) for n, v in enumerate(raw)), (path.name, name)
+
+
+def test_onkyo_matches_irdb():
+    # IRDB Onkyo/Receiver: POWER = NEC1 210,109,4 ; DVD = NEC1 210,108,140
+    assert C.decode_nec("D26D04") == C.decode_nec(f"{210:02X}{109:02X}{4:02X}")
+    assert C.decode_nec("D26C8C") == C.decode_nec(f"{210:02X}{108:02X}{140:02X}")
+
+
 def test_sequence():
     assert C.expand_sequence(["32CD2E", "32CD2E"]) == ["32CD2E", "32CD2E"]
     assert C.expand_sequence([100, -200, 300]) == [[100, -200, 300]]
